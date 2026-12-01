@@ -1,0 +1,14 @@
+import AdventOfCodeKit
+
+/// Registry of all solved days, in order. Add new days here.
+public enum AllDays {
+    public static func days(source: Source = .puzzle) throws(AdventError) -> [any Day] {
+        [
+            try Day1(source: source)
+        ]
+    }
+
+    public static var days: [any Day] {
+        get throws(AdventError) { try days() }
+    }
+}
