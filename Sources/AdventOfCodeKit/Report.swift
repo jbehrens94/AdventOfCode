@@ -19,8 +19,11 @@ extension Day {
     public static var name: String { "\(self)" }
     public var name: String { type(of: self).name }
 
-    public func reports() -> [Report] {
-        Part.allCases.compactMap { part in
+    /// Day number derived from the type name, e.g. `Day1` -> 1.
+    public var number: Int? { Int(name.drop { !$0.isNumber }) }
+
+    public func reports(parts: [Part] = Part.allCases) -> [Report] {
+        parts.compactMap { part in
             solutions[part].map { Report(day: name, part: part, outcome: $0.execute()) }
         }
     }

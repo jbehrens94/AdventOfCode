@@ -4,13 +4,20 @@ import PackageDescription
 
 let package = Package(
     name: "AdventOfCode",
+    products: [
+        .executable(name: "aoc", targets: ["AdventOfCode"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/apple/swift-argument-parser", from: "1.5.0"),
+    ],
     targets: [
         // The main runner of the app
         .executableTarget(
             name: "AdventOfCode",
             dependencies: [
                 "AdventOfCodeKit",
-                "Solutions"
+                "Solutions",
+                .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),
