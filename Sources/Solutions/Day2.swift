@@ -8,33 +8,29 @@ public struct Day2: Day {
         let input = try Self.parse(Self.input(for: source))
 
         self.solutions = [
-            .one: Solution(input: input),
-            .two: PartTwo(input: input)
+            .one: Solution(behaviour: .simple, input: input),
+            .two: Solution(behaviour: .rearranged, input: input)
         ]
     }
 
     private static func parse(_ contents: String) throws(AdventError) -> [Waypoint] {
-        let waypoints = contents
-            .map { $0 }
-            .compactMap(map(_:))
-
-        return waypoints
-    }
-
-    private static func map(_ character: Character) -> Waypoint? {
-        switch character {
-        case "r": .red
-        case "o": .orange
-        case "y": .yellow
-        case "g": .green
-        case "b": .blue
-        case "v": .violet
-        default: nil
-        }
+        contents.map { $0 }.compactMap(Waypoint.init(character:))
     }
 
     enum Waypoint: Int, CaseIterable, Equatable {
         case red, orange, yellow, green, blue, violet
+
+        init?(character: Character) {
+            switch character {
+            case "r": self = .red
+            case "o": self = .orange
+            case "y": self = .yellow
+            case "g": self = .green
+            case "b": self = .blue
+            case "v": self = .violet
+            default: return nil
+            }
+        }
 
         func distance(to waypoint: Waypoint) -> Int {
             let count = Self.allCases.count
@@ -54,10 +50,19 @@ public struct Day2: Day {
     }
 
     struct Solution: Executable {
+        enum Behaviour {
+            case simple, rearranged
+        }
+
+        let behaviour: Behaviour
         let input: [Waypoint]
 
         func execute() -> Result<String, AdventError> {
             var startingPosition = Waypoint.red
+            let input: [Waypoint] = switch behaviour {
+            case .simple: input
+            case .rearranged: rearrange(input: input, from: startingPosition)
+            }
             let result = input.reduce(0) { partialResult, waypoint in
                 var newResult = partialResult
                 newResult += startingPosition.distance(to: waypoint)
@@ -68,13 +73,9 @@ public struct Day2: Day {
 
             return .success("\(result)")
         }
-    }
 
-    struct PartTwo: Executable {
-        let input: [Waypoint]
-
-        func execute() -> Result<String, AdventError> {
-            .success("")
+        private func rearrange(input: [Waypoint], from start: Waypoint = .red) -> [Waypoint] {
+            input.sorted { start.steps(to: $0) < start.steps(to: $1) }
         }
     }
 }
