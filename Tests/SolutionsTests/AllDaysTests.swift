@@ -5,8 +5,9 @@ import Testing
 
 struct AllDaysTests {
     /// Expected example answers per day name and part.
-    private static let expected: [String: [Part: String]] = [
-        "Day1": [.one: "186276", .two: "193050"]
+    private let expected: [String: [Part: String]] = [
+        "Day1": [.one: "186276", .two: "193050"],
+        "Day2": [.one: "16", .two: ""]
     ]
 
     @Test(arguments: Part.allCases)
@@ -15,7 +16,7 @@ struct AllDaysTests {
         let days = try AllDays.days(source: .example(part: part))
 
         for day in days {
-            let answers = try #require(Self.expected[day.name], "No expected answers for \(day.name)")
+            let answers = try #require(expected[day.name], "No expected answers for \(day.name)")
             let solution = try #require(day.solutions[part])
             let answer = try #require(answers[part])
 

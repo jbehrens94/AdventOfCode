@@ -35,7 +35,9 @@ let package = Package(
             ],
             resources: [
                 .copy("Resources/Input/day1.txt"),
+                .copy("Resources/Input/day2.txt"),
                 .copy("Resources/Example/day1_example.txt"),
+                .copy("Resources/Example/day2_part1_example.txt"),
             ],
         ),
 

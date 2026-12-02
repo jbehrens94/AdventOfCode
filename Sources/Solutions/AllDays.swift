@@ -4,7 +4,8 @@ import AdventOfCodeKit
 public enum AllDays {
     public static func days(source: Source = .puzzle) throws(AdventError) -> [any Day] {
         [
-            try Day1(source: source)
+            try Day1(source: source),
+            try Day2(source: source)
         ]
     }
 
