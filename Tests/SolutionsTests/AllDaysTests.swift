@@ -7,7 +7,8 @@ struct AllDaysTests {
     /// Expected example answers per day name and part.
     private let expected: [String: [Part: String]] = [
         "Day1": [.one: "186276", .two: "193050"],
-        "Day2": [.one: "16", .two: "32"]
+        "Day2": [.one: "16", .two: "32"],
+        "Day3": [.one: "5", .two: "6"],
     ]
 
     @Test(arguments: Part.allCases)
