@@ -9,6 +9,7 @@ struct AllDaysTests {
         "Day1": [.one: "186276", .two: "193050"],
         "Day2": [.one: "16", .two: "32"],
         "Day3": [.one: "5", .two: "6"],
+        "Day4": [.one: "16", .two: "16"],
     ]
 
     @Test(arguments: Part.allCases)

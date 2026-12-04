@@ -7,6 +7,7 @@ public enum AllDays {
             try Day1(source: source),
             try Day2(source: source),
             try Day3(source: source),
+            try Day4(source: source),
         ]
     }
 
