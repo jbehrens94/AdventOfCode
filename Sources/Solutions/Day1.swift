@@ -8,8 +8,8 @@ public struct Day1: Day {
         let input = try Self.parse(Self.input(for: source))
 
         self.solutions = [
-            .one: TopThree(input: input, order: .mostFrequent),
-            .two: TopThree(input: input, order: .leastFrequent)
+            .one: Solution(input: input, order: .mostFrequent),
+            .two: Solution(input: input, order: .leastFrequent)
         ]
     }
 
@@ -22,7 +22,7 @@ public struct Day1: Day {
         }
     }
 
-    struct TopThree: Executable {
+    struct Solution: Executable {
         enum Order {
             case mostFrequent
             case leastFrequent
