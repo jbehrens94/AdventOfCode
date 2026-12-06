@@ -4,6 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "AdventOfCode",
+    platforms: [.macOS(.v26)],
     products: [
         .executable(name: "aoc", targets: ["AdventOfCode"]),
     ],
@@ -38,6 +39,7 @@ let package = Package(
                 .copy("Resources/Input/day2.txt"),
                 .copy("Resources/Input/day3.txt"),
                 .copy("Resources/Input/day4.txt"),
+                .copy("Resources/Input/day5.txt"),
                 .copy("Resources/Example/day1_example.txt"),
                 .copy("Resources/Example/day2_part1_example.txt"),
                 .copy("Resources/Example/day2_part2_example.txt"),
@@ -45,6 +47,8 @@ let package = Package(
                 .copy("Resources/Example/day3_part2_example.txt"),
                 .copy("Resources/Example/day4_part1_example.txt"),
                 .copy("Resources/Example/day4_part2_example.txt"),
+                .copy("Resources/Example/day5_part1_example.txt"),
+                .copy("Resources/Example/day5_part2_example.txt"),
             ],
         ),
 
